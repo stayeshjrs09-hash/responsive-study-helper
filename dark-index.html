@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Helper Dark</title>
+<style>
+  body {
+    background-color: #a3bff2;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 80px;
+    font-family: 'Dancing Script', cursive;
+    color: #3f5eb5;
+    margin-bottom: 40px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+  .nav {
+    background-color: #2a569c;
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    transition: transform 0.2s;
+  }
+  .nav:hover {
+    transform: scale(1.05);
+  }
+  #clock {
+    font-size: 80px;
+    color: #294e9c;
+    margin-top: 20px;
+    font-family: 'Courier New', monospace;
+  }
+  .theme {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #348a3d;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+<h1>📚 Study Helper 📚</h1>
+<nav>
+  <a href="dark-timer.html" class="nav">Study Timer</a>
+  <a href="dark-todo-list.html" class="nav">To-Do List</a>
+  <a href="dark-calendar.html" class="nav">Calendar</a>
+  <a href="dark-quotes.html" class="nav">Quotes</a>
+  <a href="dark-warmup.html" class="nav">Warm-Up</a>
+</nav>
+<div id="clock"></div>
+<a href="index.html" class="theme">Green Theme</a>
+<script>
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+</body>
+</html>
